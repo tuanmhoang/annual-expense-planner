@@ -1,0 +1,1 @@
+Noto Sans Regular and Bold are from the [Noto fonts project](https://github.com/notofonts/noto-fonts/tree/main/hinted/ttf/NotoSans) and are distributed under the SIL Open Font License 1.1 in [OFL.txt](OFL.txt). It is used for selectable Unicode text in locally generated PDFs.

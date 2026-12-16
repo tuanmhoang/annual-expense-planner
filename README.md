@@ -1,10 +1,12 @@
 # Annual Expense Planner
 
-A simple app for planning the year ahead. The planner, About, and support pages are placeholders while the app is being built.
+A simple app for planning annual expenses and optional income without an account. The About and support pages are placeholders.
+
+Plans are saved in the current browser and are not synced between devices. Clearing browser data can delete them. Use Manage plan to download a JSON backup and restore it later or on another device. PDF reports and CSV exports are useful for sharing but are not complete backups.
 
 ## Development
 
-Use Node.js 22.12 or newer, then run `npm install` and `npm run dev`. Run `npm run build` to check types and build the app, and `npm run preview` to preview the production build locally.
+Use Node.js 22.12 or newer, then run `npm install` and `npm run dev`. Run `npm run build` to check types and build the app, `npm test` to run unit tests, and `npm run preview` to preview the production build locally.
 
 ## Cloudflare Workers
 
