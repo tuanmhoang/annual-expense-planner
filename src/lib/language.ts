@@ -3,6 +3,11 @@ export const LANGUAGE_KEY = 'annual-expense-planner.language.v1'
 
 const vi: Record<string, string> = {
   'Planner': 'Kế hoạch', 'About': 'Giới thiệu', 'Support': 'Ủng hộ',
+  'Saving…': 'Đang lưu…',
+  'Your data is stored on this device': 'Dữ liệu được lưu trên thiết bị của bạn',
+  'Back up your plan to avoid losing your data.': 'Hãy sao lưu kế hoạch để tránh mất dữ liệu.',
+  'Your plan is stored only in your current browser. Clearing browser data or switching browsers, devices, or website addresses may make your plan unavailable.': 'Kế hoạch chỉ được lưu trong trình duyệt hiện tại. Xóa dữ liệu trình duyệt, đổi trình duyệt, thiết bị hoặc địa chỉ trang web có thể khiến bạn không còn truy cập được kế hoạch.',
+  'A JSON backup lets you restore your entire plan. PDF and CSV files are for sharing or spreadsheet use and are not complete backups.': 'Bản sao lưu JSON cho phép khôi phục toàn bộ kế hoạch. PDF và CSV dùng để chia sẻ hoặc làm việc với bảng tính, không thay thế bản sao lưu đầy đủ.',
   'Estimate your income and expenses to prepare for the year.': 'Dự tính thu chi, chủ động chuẩn bị tài chính cho cả năm.',
   'Start your plan': 'Bắt đầu kế hoạch của bạn', 'Try a sample plan': 'Thử kế hoạch mẫu',
   'Add your expected expenses to see how much to prepare for the year.': 'Thêm các khoản chi dự kiến để biết bạn cần chuẩn bị bao nhiêu tiền trong năm.',
@@ -61,7 +66,7 @@ const vi: Record<string, string> = {
   'Reset plan?': 'Đặt lại kế hoạch?', 'Untitled plan': 'Kế hoạch chưa có tên', 'Expense count': 'Số khoản chi', 'preview': 'ước tính',
   'Try an example plan': 'Thử kế hoạch mẫu', 'Example plan': 'Kế hoạch mẫu', 'Example: Food': 'Ví dụ: Ăn uống', 'Example: Holiday': 'Ví dụ: Ngày lễ', 'Example: Travel': 'Ví dụ: Du lịch',
   'Share of month': 'Tỷ lệ trong tháng', 'Share is the expense amount divided by the total valid expenses for that month.': 'Tỷ lệ bằng số tiền chi phí chia cho tổng chi phí hợp lệ của tháng đó.', 'Share is the income amount divided by the total valid income for that month.': 'Tỷ lệ bằng số tiền thu nhập chia cho tổng thu nhập hợp lệ của tháng đó.',
-  'Loading local plan': 'Đang tải kế hoạch trên thiết bị', 'Changes not saved': 'Thay đổi chưa được lưu', 'Saving locally': 'Đang lưu trên thiết bị', 'Not saved yet': 'Chưa được lưu', 'Saved locally': 'Đã lưu trên thiết bị', 'Saved on this device': 'Đã lưu trong trình duyệt', 'Export PDF': 'Xuất PDF',
+  'Loading local plan': 'Đang tải kế hoạch trên thiết bị', 'Changes not saved': 'Thay đổi chưa được lưu', 'Saving locally': 'Đang lưu…', 'Not saved yet': 'Chưa được lưu', 'Saved locally': 'Đã lưu trên thiết bị', 'Saved on this device': 'Đã lưu trên thiết bị', 'Export PDF': 'Xuất PDF',
   'Optional': 'Không bắt buộc',
   'About the monthly average': 'Giải thích chi tiêu trung bình tháng',
   'Chart legend': 'Chú thích biểu đồ', 'Expenses': 'Chi phí', 'Peak month': 'Tháng cao nhất', 'Avg.': 'TB', 'Avg. expenses': 'Chi phí TB',

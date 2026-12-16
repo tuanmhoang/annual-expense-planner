@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { AnnualExpensePlanner } from './AnnualExpensePlanner'
 import { LanguageProvider } from '../../../components/LanguageProvider'
 import { ANNUAL_DRAFT_KEY, emptyAnnualDraft } from '../lib/storage'
 
-afterEach(() => { cleanup(); localStorage.clear() })
+afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear() })
 
 it('keeps the introduction until an entry is complete, even when income is enabled', () => {
   render(<AnnualExpensePlanner />)
@@ -26,8 +26,25 @@ it('shows Vietnamese first-use and accessible backup guidance', () => {
   expect(screen.getByText('Bắt đầu kế hoạch của bạn')).toBeTruthy()
   expect(screen.getAllByText('Chưa có khoản chi')).toHaveLength(12)
   expect(screen.getByText(/Hãy sao lưu kế hoạch để tránh mất dữ liệu\./)).toBeTruthy()
-  fireEvent.click(screen.getByText('Tìm hiểu thêm'))
-  expect(screen.getByText(/Bản sao lưu JSON giữ toàn bộ kế hoạch/)).toBeTruthy()
+  const header = screen.getByText('Dữ liệu được lưu trên thiết bị của bạn').closest('summary')!
+  const disclosure = header.closest('details')!
+  expect(disclosure.open).toBe(false)
+  fireEvent.click(header)
+  expect(disclosure.open).toBe(true)
+  expect(screen.getByText(/Bản sao lưu JSON cho phép khôi phục toàn bộ kế hoạch/)).toBeTruthy()
+  fireEvent.click(header)
+  expect(disclosure.open).toBe(false)
+})
+
+it('shows saved only after a successful save and reports storage errors', () => {
+  render(<AnnualExpensePlanner />)
+  expect(screen.getByText('Not saved yet')).toBeTruthy()
+  fireEvent.change(screen.getByLabelText('Plan title'), { target: { value: 'Family' } })
+  expect(screen.getByText('Saved on this device')).toBeTruthy()
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('unavailable') })
+  fireEvent.change(screen.getByLabelText('Plan title'), { target: { value: 'Changed' } })
+  expect(screen.getByText('Changes not saved')).toBeTruthy()
+  expect(screen.queryByText('Saved on this device')).toBeNull()
 })
 
 it('keeps analysis controls when the selected month has no entries', () => {
