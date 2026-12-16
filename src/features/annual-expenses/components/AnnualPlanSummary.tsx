@@ -18,7 +18,8 @@ const remainingColor = (amount: number | undefined) => amount === undefined || a
 function PeakValue({ peak }: { peak: Peak }) {
   const { t } = useLanguage()
   if (peak.state === 'unavailable') return <>—</>
-  if (peak.state !== 'positive') return <>{t(peak.state === 'no-estimates' ? 'No income estimated' : peak.state === 'zero-complete' ? 'No planned income' : peak.state === 'zero-partial' ? 'No positive income entered' : 'No positive expenses yet.')}</>
+  if (peak.state === 'none') return <>—</>
+  if (peak.state !== 'positive') return <>{t(peak.state === 'no-estimates' ? 'No income estimated' : peak.state === 'zero-complete' ? 'No planned income' : 'No positive income entered')}</>
   const names = peak.months.map(month => t(annualMonths[month - 1]))
   return <>{peak.months.length === 12 ? t('All months equal') : peak.months.length >= 3 ? <>{peak.months.length} {t('months tied')}<span className="sr-only">: {names.join(', ')}</span></> : names.join(', ')} · {money(peak.amount)}</>
 }
