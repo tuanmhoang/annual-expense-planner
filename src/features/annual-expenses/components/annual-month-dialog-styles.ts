@@ -1,0 +1,7 @@
+export const monthDialog = 'm-auto max-h-[90vh] w-[min(90vw,38rem)] overflow-y-auto rounded-2xl border border-[#dce7d8] bg-white p-5 text-[#1e3029] shadow-xl backdrop:bg-black/40 sm:p-6'
+export const monthGrid = 'mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3'
+export const monthTile = 'min-w-0 min-h-11 rounded-lg border p-2 text-sm'
+export const monthControl = 'min-h-11 rounded-lg border border-[#63896b] px-3 text-sm focus-visible:outline-2 focus-visible:outline-[#315d43]'
+export const monthCheckbox = 'h-4 w-4 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#315d43]'
+export const monthImpact = 'mt-4 rounded-lg bg-[#f6f8f4] p-3 text-sm'
+export const monthFooter = 'mt-5 flex flex-wrap justify-end gap-2'
