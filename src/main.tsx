@@ -7,13 +7,14 @@ import { AnnualExpensePlanner } from './features/annual-expenses/components/Annu
 import './style.css'
 
 function App() {
+  const { t } = useLanguage()
   return (
     <>
       <header className="border-b border-[#e0e9e2] bg-white">
         <nav aria-label="Main navigation" className="mx-auto flex max-w-5xl flex-wrap items-center gap-6 px-6 py-3">
-          <NavLink to="/" end>Planner</NavLink>
-          <NavLink to="/about">About</NavLink>
-          <NavLink to="/support">Support</NavLink>
+          <NavLink to="/" end>{t('Planner')}</NavLink>
+          <NavLink to="/about">{t('About')}</NavLink>
+          <NavLink to="/support">{t('Support')}</NavLink>
           <span className="ml-auto"><LanguageSelector /></span>
         </nav>
       </header>
@@ -30,11 +31,7 @@ function App() {
 }
 
 function Planner() {
-  const { t } = useLanguage()
-  return <>
-    <p className="mb-6 rounded-lg bg-[#edf4ed] p-4 text-sm leading-6 text-[#315d43]">{t('Your plan is saved in this browser only and may be lost if browser data is cleared. Download a JSON backup to restore it later or move it to another device. PDFs and CSV files are for sharing and are not complete backups.')}</p>
-    <AnnualExpensePlanner />
-  </>
+  return <AnnualExpensePlanner />
 }
 
 function Page({ title }: { title: string }) {

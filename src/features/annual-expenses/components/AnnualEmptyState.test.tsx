@@ -2,24 +2,46 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it } from 'vitest'
 import { AnnualExpensePlanner } from './AnnualExpensePlanner'
+import { LanguageProvider } from '../../../components/LanguageProvider'
 import { ANNUAL_DRAFT_KEY, emptyAnnualDraft } from '../lib/storage'
 
 afterEach(() => { cleanup(); localStorage.clear() })
 
-it('keeps the introduction until there is a positive amount, even when income is enabled', () => {
+it('keeps the introduction until an entry is complete, even when income is enabled', () => {
   render(<AnnualExpensePlanner />)
-  expect(screen.getByText('Start planning your year')).toBeTruthy()
+  expect(screen.getByText('Start your plan')).toBeTruthy()
   fireEvent.click(screen.getByRole('checkbox', { name: 'Include estimated income' }))
-  expect(screen.getByText('Start planning your year')).toBeTruthy()
+  expect(screen.getByText('Start your plan')).toBeTruthy()
   expect(screen.queryByRole('region', { name: 'Monthly income & expense forecast' })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Add your first expense' }))
+  expect(document.activeElement).toBe(screen.getByLabelText('January expense 1 name'))
   fireEvent.change(screen.getByLabelText('January expense 1 name'), { target: { value: 'Food' } })
   fireEvent.change(screen.getByLabelText('January expense 1 amount (VND)'), { target: { value: '1000' } })
-  expect(screen.queryByText('Start planning your year')).toBeNull()
+  expect(screen.queryByText('Start your plan')).toBeNull()
   expect(screen.getByRole('region', { name: 'Monthly income & expense forecast' })).toBeTruthy()
 })
 
-it('shows the forecast for income-only plans and returns to the introduction at zero', () => {
+it('shows Vietnamese first-use and accessible backup guidance', () => {
+  render(<LanguageProvider><AnnualExpensePlanner /></LanguageProvider>)
+  expect(screen.getByText('Bắt đầu kế hoạch của bạn')).toBeTruthy()
+  expect(screen.getAllByText('Chưa có khoản chi')).toHaveLength(12)
+  expect(screen.getByText(/Hãy sao lưu kế hoạch để tránh mất dữ liệu\./)).toBeTruthy()
+  fireEvent.click(screen.getByText('Tìm hiểu thêm'))
+  expect(screen.getByText(/Bản sao lưu JSON giữ toàn bộ kế hoạch/)).toBeTruthy()
+})
+
+it('keeps analysis controls when the selected month has no entries', () => {
+  const plan = emptyAnnualDraft()
+  plan.draft.expenses = [{ id: 'food', month: 1, name: 'Food', amount: '1000', notes: '' }]
+  localStorage.setItem(ANNUAL_DRAFT_KEY, JSON.stringify(plan))
+  render(<AnnualExpensePlanner />)
+  fireEvent.click(screen.getByRole('button', { name: 'Monthly breakdown' }))
+  fireEvent.change(screen.getByLabelText('Analysis month'), { target: { value: '2' } })
+  expect(screen.getByText('No planned expenses for February yet.')).toBeTruthy()
+  expect((screen.getByLabelText('Analysis month') as HTMLSelectElement).value).toBe('2')
+})
+
+it('shows the forecast for income-only plans including an explicit zero', () => {
   const plan = emptyAnnualDraft()
   plan.includeEstimatedIncome = true
   plan.incomeItems = [{ id: 'salary', month: 1, name: 'Salary', amount: '1000' }]
@@ -30,6 +52,36 @@ it('shows the forecast for income-only plans and returns to the introduction at 
   plan.incomeItems[0].amount = '0'
   localStorage.setItem(ANNUAL_DRAFT_KEY, JSON.stringify(plan))
   render(<AnnualExpensePlanner />)
-  expect(screen.getByText('Start planning your year')).toBeTruthy()
-  expect(screen.queryByRole('region', { name: 'Monthly income & expense forecast' })).toBeNull()
+  expect(screen.queryByText('Start your plan')).toBeNull()
+  expect(screen.getByRole('region', { name: 'Monthly income & expense forecast' })).toBeTruthy()
+})
+
+it('keeps hidden income out of the empty view and export availability', () => {
+  const plan = emptyAnnualDraft()
+  plan.incomeItems = [{ id: 'salary', month: 1, name: 'Salary', amount: '1000' }]
+  localStorage.setItem(ANNUAL_DRAFT_KEY, JSON.stringify(plan))
+  render(<AnnualExpensePlanner />)
+  expect(screen.getByText('Start your plan')).toBeTruthy()
+  expect((screen.getByRole('button', { name: 'Export PDF' }) as HTMLButtonElement).disabled).toBe(true)
+  expect(screen.queryByText('Salary')).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Try a sample plan' })).toBeNull()
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Include estimated income' }))
+  expect(screen.getByRole('region', { name: 'Monthly income & expense forecast' })).toBeTruthy()
+  expect((screen.getByRole('button', { name: 'Export PDF' }) as HTMLButtonElement).disabled).toBe(false)
+  expect(JSON.parse(localStorage.getItem(ANNUAL_DRAFT_KEY)!).incomeItems).toEqual(plan.incomeItems)
+})
+
+it('distinguishes a valid zero expense from a blank draft and keeps backup available', () => {
+  render(<AnnualExpensePlanner />)
+  expect(screen.queryByRole('region', { name: 'Monthly expense forecast' })).toBeNull()
+  fireEvent.click(screen.getByText('Manage plan'))
+  expect((screen.getByRole('button', { name: 'Export CSV' }) as HTMLButtonElement).disabled).toBe(true)
+  expect((screen.getByRole('button', { name: 'Download backup (JSON)' }) as HTMLButtonElement).disabled).toBe(false)
+  fireEvent.click(screen.getByRole('button', { name: 'Add your first expense' }))
+  expect(screen.getByText('Start your plan')).toBeTruthy()
+  fireEvent.change(screen.getByLabelText('January expense 1 name'), { target: { value: 'Free' } })
+  fireEvent.change(screen.getByLabelText('January expense 1 amount (VND)'), { target: { value: '0' } })
+  expect(screen.getByRole('region', { name: 'Monthly expense forecast' })).toBeTruthy()
+  expect((screen.getByRole('button', { name: 'Export PDF' }) as HTMLButtonElement).disabled).toBe(false)
+  expect((screen.getByRole('button', { name: 'Export CSV' }) as HTMLButtonElement).disabled).toBe(false)
 })
