@@ -2,7 +2,9 @@ export type Language = 'en' | 'vi'
 export const LANGUAGE_KEY = 'annual-expense-planner.language.v1'
 
 const vi: Record<string, string> = {
-  'Planner': 'Kế hoạch', 'About': 'Giới thiệu', 'Support': 'Ủng hộ',
+  'Planner': 'Lập kế hoạch', 'About': 'Giới thiệu', 'Support': 'Ủng hộ', 'Main navigation': 'Điều hướng chính',
+  'Buy me a coffee': 'Mời mình một ly cà phê',
+  'This tool is independently developed and completely free to use. If you find it useful, you can buy me a coffee to support the development of more free tools.': 'Công cụ này được phát triển độc lập và hoàn toàn miễn phí. Nếu bạn thấy nó hữu ích, bạn có thể mời mình một ly cà phê để tiếp thêm động lực phát triển những công cụ miễn phí khác.',
   'Saving…': 'Đang lưu…',
   'Your data is stored on this device': 'Dữ liệu được lưu trên thiết bị của bạn',
   'Back up your plan to avoid losing your data.': 'Hãy sao lưu kế hoạch để tránh mất dữ liệu.',
