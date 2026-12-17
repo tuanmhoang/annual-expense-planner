@@ -30,7 +30,7 @@ it('supports direct access to the support route', () => {
   expect(screen.getByRole('heading', { name: 'Mời mình một ly cà phê' })).toBeTruthy()
   expect(screen.getAllByRole('contentinfo')).toHaveLength(1)
   expect(screen.queryByAltText('Mã QR chuyển khoản ngân hàng')).toBeNull()
-  expect(screen.queryByRole('link', { name: 'GitHub' })).toBeNull()
+  expect(screen.getByRole('link', { name: 'GitHub' }).getAttribute('href')).toBe('https://github.com/tuanmhoang/annual-expense-planner')
   fireEvent.click(screen.getByRole('link', { name: 'Quay lại lập kế hoạch' }))
   expect(screen.getByRole('heading', { name: 'Planner content' })).toBeTruthy()
 })
@@ -38,10 +38,10 @@ it('supports direct access to the support route', () => {
 it('shows only configured public links and complete receiving details and copies the displayed account', async () => {
   const writeText = vi.fn().mockResolvedValue(undefined)
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
-  const config = { publicRepositoryUrl: 'https://github.com/example/project', bankTransfer: { qrImage: '/bank-qr.png', bank: 'Example bank', accountHolder: 'Example holder', accountNumber: '123456' } }
+  const config = { repositoryUrl: 'https://github.com/example/project', bankTransfer: { qrImage: '/bank-qr.png', bank: 'Example bank', accountHolder: 'Example holder', accountNumber: '123456' } }
   render(<LanguageProvider><MemoryRouter initialEntries={['/support']}><App config={config} /></MemoryRouter></LanguageProvider>)
   const link = screen.getByRole('link', { name: 'GitHub' })
-  expect(link.getAttribute('href')).toBe(config.publicRepositoryUrl)
+  expect(link.getAttribute('href')).toBe(config.repositoryUrl)
   expect(link.getAttribute('rel')).toBe('noopener noreferrer')
   expect(screen.getByAltText('Mã QR chuyển khoản ngân hàng').getAttribute('src')).toBe('/bank-qr.png')
   expect(screen.getByText('123456')).toBeTruthy()
@@ -54,7 +54,7 @@ it('shows only configured public links and complete receiving details and copies
 })
 
 it('does not display incomplete bank details or an invalid repository URL', () => {
-  const config = { publicRepositoryUrl: 'javascript:alert(1)', bankTransfer: { qrImage: '/bank-qr.png', bank: 'Example bank', accountHolder: '', accountNumber: '123456' } }
+  const config = { repositoryUrl: 'javascript:alert(1)', bankTransfer: { qrImage: '/bank-qr.png', bank: 'Example bank', accountHolder: '', accountNumber: '123456' } }
   render(<LanguageProvider><MemoryRouter initialEntries={['/support']}><App config={config} /></MemoryRouter></LanguageProvider>)
   expect(screen.queryByAltText('Mã QR chuyển khoản ngân hàng')).toBeNull()
   expect(screen.queryByText('123456')).toBeNull()

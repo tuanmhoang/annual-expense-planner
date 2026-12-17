@@ -8,7 +8,7 @@ import { Support } from './Support'
 
 export function App({ config = appConfig }: { config?: AppConfig }) {
   const { t } = useLanguage()
-  const repositoryUrl = config.publicRepositoryUrl && /^https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/?$/i.test(config.publicRepositoryUrl) ? config.publicRepositoryUrl : null
+  const repositoryUrl = config.repositoryUrl && /^https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/?$/i.test(config.repositoryUrl) ? config.repositoryUrl : null
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-[#e0e9e2] bg-white">
