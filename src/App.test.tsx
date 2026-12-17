@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, expect, it, vi } from 'vitest'
 import { App } from './App'
@@ -29,4 +29,34 @@ it('supports direct access to the support route', () => {
   render(<LanguageProvider><MemoryRouter initialEntries={['/support']}><App /></MemoryRouter></LanguageProvider>)
   expect(screen.getByRole('heading', { name: 'Mời mình một ly cà phê' })).toBeTruthy()
   expect(screen.getAllByRole('contentinfo')).toHaveLength(1)
+  expect(screen.queryByAltText('Mã QR chuyển khoản ngân hàng')).toBeNull()
+  expect(screen.queryByRole('link', { name: 'GitHub' })).toBeNull()
+  fireEvent.click(screen.getByRole('link', { name: 'Quay lại lập kế hoạch' }))
+  expect(screen.getByRole('heading', { name: 'Planner content' })).toBeTruthy()
+})
+
+it('shows only configured public links and complete receiving details and copies the displayed account', async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined)
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
+  const config = { publicRepositoryUrl: 'https://github.com/example/project', bankTransfer: { qrImage: '/bank-qr.png', bank: 'Example bank', accountHolder: 'Example holder', accountNumber: '123456' } }
+  render(<LanguageProvider><MemoryRouter initialEntries={['/support']}><App config={config} /></MemoryRouter></LanguageProvider>)
+  const link = screen.getByRole('link', { name: 'GitHub' })
+  expect(link.getAttribute('href')).toBe(config.publicRepositoryUrl)
+  expect(link.getAttribute('rel')).toBe('noopener noreferrer')
+  expect(screen.getByAltText('Mã QR chuyển khoản ngân hàng').getAttribute('src')).toBe('/bank-qr.png')
+  expect(screen.getByText('123456')).toBeTruthy()
+  fireEvent.click(screen.getByRole('button', { name: 'Sao chép' }))
+  await waitFor(() => expect(writeText).toHaveBeenCalledWith('123456'))
+  expect(await screen.findByText('Đã sao chép')).toBeTruthy()
+  writeText.mockRejectedValueOnce(new Error('denied'))
+  fireEvent.click(screen.getByRole('button', { name: 'Sao chép' }))
+  expect(await screen.findByText('Không thể sao chép. Vui lòng tự sao chép số tài khoản.')).toBeTruthy()
+})
+
+it('does not display incomplete bank details or an invalid repository URL', () => {
+  const config = { publicRepositoryUrl: 'javascript:alert(1)', bankTransfer: { qrImage: '/bank-qr.png', bank: 'Example bank', accountHolder: '', accountNumber: '123456' } }
+  render(<LanguageProvider><MemoryRouter initialEntries={['/support']}><App config={config} /></MemoryRouter></LanguageProvider>)
+  expect(screen.queryByAltText('Mã QR chuyển khoản ngân hàng')).toBeNull()
+  expect(screen.queryByText('123456')).toBeNull()
+  expect(screen.queryByRole('link', { name: 'GitHub' })).toBeNull()
 })

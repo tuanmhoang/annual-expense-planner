@@ -1,11 +1,14 @@
-import { Coffee } from 'lucide-react'
+import { Coffee, GitFork } from 'lucide-react'
 import { Link, NavLink, Route, Routes } from 'react-router-dom'
 import { useLanguage } from './components/LanguageProvider'
 import { LanguageSelector } from './components/LanguageSelector'
 import { AnnualExpensePlanner } from './features/annual-expenses/components/AnnualExpensePlanner'
+import { appConfig, type AppConfig } from './config'
+import { Support } from './Support'
 
-export function App() {
+export function App({ config = appConfig }: { config?: AppConfig }) {
   const { t } = useLanguage()
+  const repositoryUrl = config.publicRepositoryUrl && /^https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/?$/i.test(config.publicRepositoryUrl) ? config.publicRepositoryUrl : null
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-[#e0e9e2] bg-white">
@@ -19,23 +22,18 @@ export function App() {
         <Routes>
           <Route path="/" element={<AnnualExpensePlanner />} />
           <Route path="/about" element={<Page title="About" />} />
-          <Route path="/support" element={<Support />} />
+          <Route path="/support" element={<Support bankTransfer={config.bankTransfer} />} />
           <Route path="*" element={<Page title="Page not found" />} />
         </Routes>
       </main>
       <footer className="mx-auto w-full max-w-5xl px-6 sm:px-10">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[#d5ded6] py-4 text-[13px] text-[#627269]">
           <span>© {new Date().getFullYear()} Annual Expense Planner</span>
-          <Link to="/support" className="inline-flex min-h-11 items-center gap-1.5 text-[#516b5c] hover:text-[#28513d] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#28513d]"><Coffee size={16} aria-hidden="true" />{t('Buy me a coffee')}</Link>
+          <div className="flex flex-wrap items-center gap-x-6">{repositoryUrl && <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-[#516b5c] hover:text-[#28513d] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#28513d]"><GitFork size={16} aria-hidden="true" />GitHub</a>}<Link to="/support" className="inline-flex min-h-11 items-center gap-1.5 text-[#516b5c] hover:text-[#28513d] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#28513d]"><Coffee size={16} aria-hidden="true" />{t('Buy me a coffee')}</Link></div>
         </div>
       </footer>
     </div>
   )
-}
-
-function Support() {
-  const { t } = useLanguage()
-  return <div><h1 className="text-3xl font-medium tracking-tight">{t('Buy me a coffee')}</h1><p className="mt-4 max-w-2xl text-sm leading-6">{t('This tool is independently developed and completely free to use. If you find it useful, you can buy me a coffee to support the development of more free tools.')}</p></div>
 }
 
 function Page({ title }: { title: string }) {

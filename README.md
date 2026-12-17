@@ -4,6 +4,10 @@ A simple app for planning annual expenses and optional income without an account
 
 Plans are saved in the current browser and are not synced between devices. Clearing browser data can delete them. Use Manage plan to download a JSON backup and restore it later or on another device. PDF reports and CSV exports are useful for sharing but are not complete backups.
 
+## Optional support and repository links
+
+Both options in `src/config.ts` are disabled by default. Set `publicRepositoryUrl` only after the repository is public. To enable bank transfer support, provide a real QR image and its matching bank, account holder, and account number in `bankTransfer`. These values are public in the built app. Verify the receiving details against the bank-provided QR and test a scan on a real phone before publishing them. Leave the option unset when any detail is unavailable.
+
 ## Development
 
 Use Node.js 22.12 or newer, then run `npm install` and `npm run dev`. Run `npm run build` to check types and build the app, `npm test` to run unit tests, and `npm run preview` to preview the production build locally.
