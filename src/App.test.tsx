@@ -17,8 +17,8 @@ it('keeps support in the footer and opens its localized page', () => {
   const footer = screen.getByRole('contentinfo')
   expect(within(footer).getByText(`© ${new Date().getFullYear()} Annual Expense Planner`)).toBeTruthy()
   expect(within(footer).queryByText('Góp ý')).toBeNull()
-  fireEvent.click(within(footer).getByRole('link', { name: 'Mời mình một ly cà phê' }))
-  expect(screen.getByRole('heading', { name: 'Mời mình một ly cà phê' })).toBeTruthy()
+  fireEvent.click(within(footer).getByRole('link', { name: 'Mời tôi một ly cà phê' }))
+  expect(screen.getByRole('heading', { name: 'Mời tôi một ly cà phê' })).toBeTruthy()
   expect(screen.getByText(/Nếu bạn thấy công cụ này hữu ích/)).toBeTruthy()
   fireEvent.change(screen.getByLabelText('Language / Ngôn ngữ'), { target: { value: 'en' } })
   expect(screen.getByRole('heading', { name: 'Buy me a coffee' })).toBeTruthy()
@@ -27,7 +27,7 @@ it('keeps support in the footer and opens its localized page', () => {
 
 it('supports direct access to the support route', () => {
   render(<LanguageProvider><MemoryRouter initialEntries={['/support']}><App /></MemoryRouter></LanguageProvider>)
-  expect(screen.getByRole('heading', { name: 'Mời mình một ly cà phê' })).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Mời tôi một ly cà phê' })).toBeTruthy()
   expect(screen.getAllByRole('contentinfo')).toHaveLength(1)
   expect(screen.getByAltText('Mã QR chuyển khoản ngân hàng').getAttribute('src')).toBe('/support-qr-crop.png')
   expect(screen.getByRole('link', { name: 'GitHub' }).getAttribute('href')).toBe('https://github.com/tuanmhoang/annual-expense-planner')
