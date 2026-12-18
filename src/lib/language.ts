@@ -2,6 +2,10 @@ export type Language = 'en' | 'vi'
 export const LANGUAGE_KEY = 'annual-expense-planner.language.v1'
 
 const vi: Record<string, string> = {
+  '20 million/month after deductions': '20 triệu/tháng sau các khoản khấu trừ',
+  'February: 20 million; July: 10 million (after business expenses).': 'Tháng 2: 20 triệu; tháng 7: 10 triệu (sau chi phí kinh doanh).',
+  'February (illustrative).': 'Tháng 2 (ví dụ).',
+  'Based on the income and expenses in this illustrative example.': 'Dựa trên thu nhập và chi phí trong ví dụ minh họa.',
   'Annual Expense Planner': 'Kế hoạch chi tiêu năm', 'Total income': 'Tổng thu nhập', 'Total expenses': 'Tổng chi tiêu',
   'Prepare for your expenses throughout the year.': 'Chủ động chuẩn bị tài chính cho cả năm.',
   'Why was this tool created?': 'Tại sao công cụ này ra đời?',
