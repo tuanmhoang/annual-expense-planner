@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, expect, it, vi } from 'vitest'
 import { App } from './App'
 import { LanguageProvider } from './components/LanguageProvider'
 
 vi.mock('./features/annual-expenses/components/AnnualExpensePlanner', () => ({ AnnualExpensePlanner: () => <h1>Planner content</h1> }))
-afterEach(() => { cleanup(); localStorage.clear() })
+afterEach(() => { cleanup(); vi.useRealTimers(); localStorage.clear() })
 
 it('keeps support in the footer and opens its localized page', () => {
   render(<LanguageProvider><MemoryRouter><App /></MemoryRouter></LanguageProvider>)
@@ -19,17 +19,17 @@ it('keeps support in the footer and opens its localized page', () => {
   expect(within(footer).queryByText('Góp ý')).toBeNull()
   fireEvent.click(within(footer).getByRole('link', { name: 'Mời mình một ly cà phê' }))
   expect(screen.getByRole('heading', { name: 'Mời mình một ly cà phê' })).toBeTruthy()
-  expect(screen.getByText(/Công cụ này được phát triển độc lập/)).toBeTruthy()
+  expect(screen.getByText(/Nếu bạn thấy công cụ này hữu ích/)).toBeTruthy()
   fireEvent.change(screen.getByLabelText('Language / Ngôn ngữ'), { target: { value: 'en' } })
   expect(screen.getByRole('heading', { name: 'Buy me a coffee' })).toBeTruthy()
-  expect(screen.getByText(/This tool is independently developed/)).toBeTruthy()
+  expect(screen.getByText(/If you find this tool useful/)).toBeTruthy()
 })
 
 it('supports direct access to the support route', () => {
   render(<LanguageProvider><MemoryRouter initialEntries={['/support']}><App /></MemoryRouter></LanguageProvider>)
   expect(screen.getByRole('heading', { name: 'Mời mình một ly cà phê' })).toBeTruthy()
   expect(screen.getAllByRole('contentinfo')).toHaveLength(1)
-  expect(screen.getByAltText('Mã QR chuyển khoản ngân hàng').getAttribute('src')).toBe('/support-qr.jpg')
+  expect(screen.getByAltText('Mã QR chuyển khoản ngân hàng').getAttribute('src')).toBe('/support-qr-crop.png')
   expect(screen.getByRole('link', { name: 'GitHub' }).getAttribute('href')).toBe('https://github.com/tuanmhoang/annual-expense-planner')
   fireEvent.click(screen.getByRole('link', { name: 'Quay lại lập kế hoạch' }))
   expect(screen.getByRole('heading', { name: 'Planner content' })).toBeTruthy()
@@ -45,11 +45,11 @@ it('shows only configured public links and complete receiving details and copies
   expect(link.getAttribute('rel')).toBe('noopener noreferrer')
   expect(screen.getByAltText('Mã QR chuyển khoản ngân hàng').getAttribute('src')).toBe('/bank-qr.png')
   expect(screen.getByText('123456')).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: 'Sao chép' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Sao chép số tài khoản' }))
   await waitFor(() => expect(writeText).toHaveBeenCalledWith('123456'))
   expect(await screen.findByText('Đã sao chép')).toBeTruthy()
   writeText.mockRejectedValueOnce(new Error('denied'))
-  fireEvent.click(screen.getByRole('button', { name: 'Sao chép' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Sao chép số tài khoản' }))
   expect(await screen.findByText('Không thể sao chép. Vui lòng tự sao chép số tài khoản.')).toBeTruthy()
 })
 
@@ -59,4 +59,14 @@ it('does not display incomplete bank details or an invalid repository URL', () =
   expect(screen.queryByAltText('Mã QR chuyển khoản ngân hàng')).toBeNull()
   expect(screen.queryByText('123456')).toBeNull()
   expect(screen.queryByRole('link', { name: 'GitHub' })).toBeNull()
+})
+
+it('clears the copy confirmation after two seconds', async () => {
+  vi.useFakeTimers()
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: vi.fn().mockResolvedValue(undefined) } })
+  render(<LanguageProvider><MemoryRouter initialEntries={['/support']}><App /></MemoryRouter></LanguageProvider>)
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Sao chép số tài khoản' })) })
+  expect(screen.getByText('Đã sao chép')).toBeTruthy()
+  act(() => { vi.advanceTimersByTime(2000) })
+  expect(screen.queryByText('Đã sao chép')).toBeNull()
 })
