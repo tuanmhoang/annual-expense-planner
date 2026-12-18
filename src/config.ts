@@ -5,5 +5,10 @@ export type AppConfig = { repositoryUrl: string | null; bankTransfer: BankTransf
 
 export const appConfig: AppConfig = {
   repositoryUrl: 'https://github.com/tuanmhoang/annual-expense-planner',
-  bankTransfer: null,
+  bankTransfer: {
+    qrImage: '/support-qr.jpg',
+    bank: 'Techcombank',
+    accountHolder: 'HOANG MINH TUAN',
+    accountNumber: '15071218122668',
+  },
 }

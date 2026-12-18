@@ -29,7 +29,7 @@ it('supports direct access to the support route', () => {
   render(<LanguageProvider><MemoryRouter initialEntries={['/support']}><App /></MemoryRouter></LanguageProvider>)
   expect(screen.getByRole('heading', { name: 'Mời mình một ly cà phê' })).toBeTruthy()
   expect(screen.getAllByRole('contentinfo')).toHaveLength(1)
-  expect(screen.queryByAltText('Mã QR chuyển khoản ngân hàng')).toBeNull()
+  expect(screen.getByAltText('Mã QR chuyển khoản ngân hàng').getAttribute('src')).toBe('/support-qr.jpg')
   expect(screen.getByRole('link', { name: 'GitHub' }).getAttribute('href')).toBe('https://github.com/tuanmhoang/annual-expense-planner')
   fireEvent.click(screen.getByRole('link', { name: 'Quay lại lập kế hoạch' }))
   expect(screen.getByRole('heading', { name: 'Planner content' })).toBeTruthy()

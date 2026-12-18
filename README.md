@@ -6,7 +6,7 @@ Plans are saved in the current browser and are not synced between devices. Clear
 
 ## Optional support and repository links
 
-The GitHub footer link points to this repository. While the repository is private, only people with access can open it. Set `repositoryUrl` to `null` in `src/config.ts` to hide the link. To enable bank transfer support, provide a real QR image and its matching bank, account holder, and account number in `bankTransfer`. These values are public in the built app. Verify the receiving details against the bank-provided QR and test a scan on a real phone before publishing them. Leave the option unset when any detail is unavailable.
+The GitHub footer link points to this repository. While the repository is private, only people with access can open it. Set `repositoryUrl` to `null` in `src/config.ts` to hide the link. The Support page displays the configured bank transfer QR and receiving details. These values are public in the built app. Verify the receiving details against the bank-provided QR and test a scan on a real phone before publishing them. Set `bankTransfer` to `null` to hide the payment details.
 
 ## Development
 
