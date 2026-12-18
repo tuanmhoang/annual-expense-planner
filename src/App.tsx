@@ -5,6 +5,7 @@ import { LanguageSelector } from './components/LanguageSelector'
 import { AnnualExpensePlanner } from './features/annual-expenses/components/AnnualExpensePlanner'
 import { appConfig, type AppConfig } from './config'
 import { Support } from './Support'
+import { About } from './About'
 
 export function App({ config = appConfig }: { config?: AppConfig }) {
   const { t } = useLanguage()
@@ -21,7 +22,7 @@ export function App({ config = appConfig }: { config?: AppConfig }) {
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 pb-8 pt-10 sm:px-10">
         <Routes>
           <Route path="/" element={<AnnualExpensePlanner />} />
-          <Route path="/about" element={<Page title="About" />} />
+          <Route path="/about" element={<About repositoryUrl={repositoryUrl} />} />
           <Route path="/support" element={<Support bankTransfer={config.bankTransfer} />} />
           <Route path="*" element={<Page title="Page not found" />} />
         </Routes>

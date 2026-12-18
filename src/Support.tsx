@@ -24,7 +24,7 @@ export function Support({ bankTransfer }: { bankTransfer: BankTransfer | null })
   return <div className="mx-auto w-full max-w-[520px] pt-2 text-center sm:pt-6">
     <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#e8f1ea] text-[#37614b]"><Coffee size={32} aria-hidden="true" /></span>
     <h1 className="mt-5 text-3xl font-medium tracking-tight text-[#28513d]">{t('Buy me a coffee')}</h1>
-    <p className="mx-auto mt-4 max-w-[460px] text-sm leading-relaxed text-[#516b5c]">{t('If you find this tool useful, buying me a coffee helps encourage me to keep building free tools.')}</p>
+    <p className="mx-auto mt-4 max-w-[460px] text-sm leading-relaxed text-[#516b5c]">{t('This tool is independently developed and completely free to use. If you find it useful, buying me a coffee helps encourage me to keep building free tools.')}</p>
     {transfer && <div className="mx-auto mt-6 w-full max-w-[300px] rounded-2xl border border-[#d4e4d8] bg-white p-5">
       <img src={transfer.qrImage} alt={t('Bank transfer QR code')} className="mx-auto h-auto w-full max-w-[200px]" />
       <p className="mt-4 text-sm font-medium text-[#28513d]">{t('Scan to support')}</p><p className="mt-1 text-[13px] text-[#516b5c]">{t('Any amount is appreciated')}</p>

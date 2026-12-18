@@ -29,7 +29,7 @@ function AverageHelp() {
   return <details className="relative"><summary role="button" aria-label={t('About the monthly average')} className={`${labelClass} cursor-pointer list-none gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}><span>{t('Average monthly expenses')}</span><Info aria-hidden="true" size={16} className="shrink-0" /></summary><div className="absolute left-0 top-full z-10 w-[min(20rem,80vw)] rounded-lg border border-[#709180] bg-[#244c3b] p-3 text-sm text-white shadow-lg"><p>{t('Monthly averages are annual estimates divided by 12, not the actual cash flow of each month.')}</p><p className="mt-2">{t('The monthly average is a yearly estimate and does not guarantee money is available before an expense.')}</p></div></details>
 }
 
-export function AnnualPlanSummary({ expenses, income }: { expenses: AnnualExpensePreview; income: IncomePlanPreview | null }) {
+export function AnnualPlanSummary({ expenses, income, footerNote = 'Based on the income and expenses entered in this plan.' }: { expenses: AnnualExpensePreview; income: IncomePlanPreview | null; footerNote?: string }) {
   const { t } = useLanguage()
   const totals = expenses.totals
   const summary = income ? summarizeAnnualPlan(expenses, income) : null
@@ -51,7 +51,7 @@ export function AnnualPlanSummary({ expenses, income }: { expenses: AnnualExpens
         <div className={metric}><p className={labelClass}>{t('Highest income month')}</p><p className={`${valueClass} text-[#a9d4b5]`}><PeakValue peak={summary.incomePeak} /></p></div>
         <div className={metric}><p className={labelClass}>{t('Highest spending month')}</p><p className={`${valueClass} text-[#e9d19e]`}><PeakValue peak={summary.expensePeak} /></p></div>
       </div>
-      <p className="mt-4 text-sm text-[#d3e8dc]">{t('Based on the income and expenses entered in this plan.')}</p>
+      <p className="mt-4 text-sm text-[#d3e8dc]">{t(footerNote)}</p>
       {income.coverage < 12 && <p className="mt-1 text-sm text-white">{income.coverage === 0 ? t('No income estimates entered yet. Remaining is based on entered amounts.') : t('Income entered for {count} of 12 months. Remaining is based on entered amounts.').replace('{count}', String(income.coverage))}</p>}
       {summary.incompleteIncome && <p className="mt-1 text-sm text-white">{t('Incomplete or invalid income entries are excluded from the estimate.')}</p>}
       {income.state === 'unavailable' && <p role="alert" className="mt-1 text-sm text-[#ffd4ca]">{t('Income or expense totals exceed the supported range.')}</p>}
