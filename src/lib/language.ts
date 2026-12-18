@@ -4,9 +4,9 @@ export const LANGUAGE_KEY = 'annual-expense-planner.language.v1'
 const vi: Record<string, string> = {
   'Planner': 'Lập kế hoạch', 'About': 'Giới thiệu', 'Support': 'Ủng hộ', 'Main navigation': 'Điều hướng chính',
   'Buy me a coffee': 'Mời tôi một ly cà phê',
-  'If you find this tool useful, buying me a coffee helps encourage me to keep building free tools.': 'Nếu bạn thấy công cụ này hữu ích, một ly cà phê sẽ là nguồn động viên để mình tiếp tục phát triển những công cụ miễn phí khác.',
+  'If you find this tool useful, buying me a coffee helps encourage me to keep building free tools.': 'Nếu bạn thấy công cụ này hữu ích, một ly cà phê sẽ là nguồn động viên để tôi tiếp tục phát triển những công cụ miễn phí khác.',
   'Copy account number': 'Sao chép số tài khoản',
-  'This tool is independently developed and completely free to use. If you find it useful, buying me a coffee helps encourage me to keep building free tools.': 'Công cụ này được phát triển độc lập và hoàn toàn miễn phí. Nếu bạn thấy nó hữu ích, một ly cà phê sẽ là nguồn động viên để mình tiếp tục tạo ra những công cụ miễn phí khác.',
+  'This tool is independently developed and completely free to use. If you find it useful, buying me a coffee helps encourage me to keep building free tools.': 'Công cụ này được phát triển độc lập và hoàn toàn miễn phí. Nếu bạn thấy nó hữu ích, một ly cà phê sẽ là nguồn động viên để tôi tiếp tục tạo ra những công cụ miễn phí khác.',
   'Bank transfer QR code': 'Mã QR chuyển khoản ngân hàng', 'Scan to support': 'Quét mã để ủng hộ', 'Any amount is appreciated': 'Số tiền tùy tâm', 'Bank': 'Ngân hàng', 'Account holder': 'Chủ tài khoản', 'Account number': 'Số tài khoản', 'Copied': 'Đã sao chép', 'Could not copy. Please copy the account number manually.': 'Không thể sao chép. Vui lòng tự sao chép số tài khoản.', 'Thank you for using this tool!': 'Cảm ơn bạn đã sử dụng công cụ!', 'Back to planner': 'Quay lại lập kế hoạch',
   'This tool is independently developed and completely free to use. If you find it useful, you can buy me a coffee to support the development of more free tools.': 'Công cụ này được phát triển độc lập và hoàn toàn miễn phí. Nếu bạn thấy nó hữu ích, bạn có thể mời tôi một ly cà phê để tiếp thêm động lực phát triển những công cụ miễn phí khác.',
   'Saving…': 'Đang lưu…',
