@@ -1,6 +1,6 @@
 # Annual Expense Planner
 
-A simple app for planning annual expenses and optional income without an account. The About and support pages are placeholders.
+A simple app for planning annual expenses and optional income without an account.
 
 Plans are saved in the current browser and are not synced between devices. Clearing browser data can delete them. Use Manage plan to download a JSON backup and restore it later or on another device. PDF reports and CSV exports are useful for sharing but are not complete backups.
 
