@@ -48,6 +48,8 @@ Số liệu chỉ mang tính minh họa, không phải một ngân sách đầy 
 
 Không cần tạo tài khoản. Dữ liệu kế hoạch được lưu trong trình duyệt trên thiết bị của bạn.
 
+Trang web sử dụng Cloudflare Web Analytics để đo lường lượt truy cập.
+
 Bạn có thể tải bản sao lưu JSON để khôi phục hoặc chuyển kế hoạch sang thiết bị khác. Hãy sao lưu định kỳ vì việc xóa dữ liệu trình duyệt hoặc thay đổi địa chỉ trang web có thể khiến kế hoạch hiện tại không còn truy cập được.
 
 PDF và CSV dùng để tham khảo, chia sẻ hoặc sử dụng trong bảng tính, không thay thế bản sao lưu JSON đầy đủ.
@@ -111,6 +113,8 @@ These figures are illustrative only and do not represent a complete budget or re
 ### Data and privacy
 
 No account is required. Your plan data is stored in the browser on your device.
+
+The website uses Cloudflare Web Analytics to measure visits.
 
 You can download a JSON backup to restore or transfer your plan. Back up regularly, as clearing browser data or changing the website's address may make your existing plan unavailable.
 
