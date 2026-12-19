@@ -8,6 +8,22 @@ A free, simple tool for planning income and expenses for the year ahead.
 
 ## Tiếng Việt
 
+### Hình ảnh minh họa
+
+Các hình ảnh dưới đây sử dụng dữ liệu minh họa.
+
+**Tổng quan năm**
+
+![Tổng quan thu nhập và chi tiêu dự kiến trong năm](docs/images/annual-summary.png)
+
+**Phân tích thu chi**
+
+![Biểu đồ phân tích thu nhập và chi tiêu](docs/images/financial-analysis.png)
+
+**Báo cáo PDF**
+
+![Bản xem trước báo cáo PDF](docs/images/pdf-report.png)
+
 ### Tại sao công cụ này ra đời?
 
 Ngoài những khoản chi tiêu hàng tháng, chúng ta còn có nhiều khoản chi phát sinh vào những thời điểm khác nhau trong năm, chẳng hạn như Tết, học phí, du lịch, bảo hiểm hay các dịp đặc biệt của gia đình.
@@ -73,6 +89,22 @@ Công cụ được thiết kế để hỗ trợ ghi chép và lập kế hoạ
 ---
 
 ## English
+
+### Screenshots
+
+The screenshots below use fictional example data. Some example item names are in Vietnamese.
+
+**Annual summary**
+
+![Annual estimated income and expense summary](docs/images/annual-summary-en.png)
+
+**Income and expense analysis**
+
+![Income and expense analysis charts](docs/images/financial-analysis-en.png)
+
+**PDF report**
+
+![PDF monthly plan details](docs/images/pdf-report-en.png)
 
 ### Why was this tool created?
 
