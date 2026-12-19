@@ -6,6 +6,22 @@ A free, simple tool for planning income and expenses for the year ahead.
 
 **[Tiếng Việt](#tiếng-việt) · [English](#english)**
 
+## Hình ảnh / Screenshots
+
+Các hình ảnh dưới đây sử dụng dữ liệu minh họa. / The screenshots below use fictional example data.
+
+**Tổng quan năm / Annual summary**
+
+![Tổng quan thu nhập và chi tiêu dự kiến trong năm / Annual estimated income and expense summary](docs/images/annual-summary.png)
+
+**Phân tích thu chi / Income and expense analysis**
+
+![Biểu đồ phân tích thu nhập và chi tiêu / Income and expense analysis charts](docs/images/financial-analysis.png)
+
+**Báo cáo PDF / PDF report**
+
+![Bản xem trước báo cáo PDF / PDF report preview](docs/images/pdf-report.png)
+
 ## Tiếng Việt
 
 ### Tại sao công cụ này ra đời?
