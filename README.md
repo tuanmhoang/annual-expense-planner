@@ -4,6 +4,8 @@ Công cụ miễn phí giúp bạn dự tính thu, chi và chủ động chuẩn
 
 A free, simple tool for planning income and expenses for the year ahead.
 
+**[Sử dụng công cụ / Try the app](https://annual-expense-planner.tuanmhoang.workers.dev/)**
+
 **[Tiếng Việt](#tiếng-việt) · [English](#english)**
 
 ## Tiếng Việt
