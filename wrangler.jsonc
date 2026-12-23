@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "annual-expense-planner",
+  "name": "thu-chi-nam",
   "compatibility_date": "2026-12-16",
   "assets": {
     "directory": "./dist",
